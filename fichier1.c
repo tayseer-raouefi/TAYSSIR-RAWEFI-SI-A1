@@ -1,24 +1,24 @@
 #include <stdio.h>
 
 #define N 5
+/*fichier1 aprés la modification */
 
-
-struct Produit {
+typedef struct Produit {
     int reference;
     float prix;
     int quantite;
-};
+}Produit;
 
 
 
-void afficherProduit(struct Produit p)
+void afficherProduit(Produit p)
 {
     printf("Reference : %d | Prix : %.2f | Quantite : %d\n",
            p.reference, p.prix, p.quantite);
 }
 
 
-int rechercherProduit(struct Produit tab[], int n, int ref)
+int rechercherProduit( Produit tab[], int n, int ref)
 {
     int i;
     for (i = 0; i < n; i++)
@@ -28,7 +28,7 @@ int rechercherProduit(struct Produit tab[], int n, int ref)
 }
 
 
-void produitsEntrePrix(struct Produit tab[], int n, float pmin, float pmax)
+void produitsEntrePrix(Produit tab[], int n, float pmin, float pmax)
 {
     int i, trouve = 0;
     for (i = 0; i < n; i++) {
@@ -52,7 +52,7 @@ int produitLePlusCher(struct Produit tab[], int n)
 }
 
 
-float valeurStock(struct Produit tab[], int n)
+float valeurStock(Produit tab[], int n)
 {
     int i;
     float total = 0;
